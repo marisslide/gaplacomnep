@@ -1,0 +1,6 @@
+{
+  "name": "Gặp lá cơm nếp – Hành trình đọc hiểu",
+  "description": "Ứng dụng học tập tương tác Ngữ văn 7 (Kết nối tri thức với cuộc sống) hỗ trợ học sinh khám phá, cảm thụ và luyện tập đọc hiểu văn bản Gặp lá cơm nếp của Thanh Thảo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

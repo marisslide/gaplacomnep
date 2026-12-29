@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-moss: #496B45;
+  --color-moss-dark: #385435;
+  --color-sage: #A8B98A;
+  --color-sage-soft: #DCE4CC;
+  --color-paddy: #E5BD6A;
+  --color-paddy-soft: #F6E8C4;
+  --color-cream: #F7F3E8;
+  --color-cream-deep: #EFE9D8;
+  --color-ivory: #FFFDF7;
+  --color-earth: #795B43;
+  --color-ink: #34352F;
+  --color-ink-muted: #5C5B53;
+  --color-line: #E3DAC3;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button, a, input, textarea, select {
+    outline-color: var(--color-moss);
+  }
+}
+
+.font-literary {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatLeaf {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes gentleBreathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+@keyframes subtleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-leaf {
+  animation: floatLeaf 6s ease-in-out infinite;
+}
+
+.animate-smoke-rise {
+  animation: gentleBreathe 7s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: subtleFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-leaf,
+  .animate-smoke-rise,
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Custom subtle warm scrollbar */
+.warm-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.warm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.warm-scroll::-webkit-scrollbar-thumb {
+  background: #D6CCB3;
+  border-radius: 9999px;
+}
+
+.warm-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B8AB8C;
+}
+
+/* Print optimization for learning summary report */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1F201C !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+}
